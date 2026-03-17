@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pipechat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="join-screen">
+    <div class="join-box">
+      <div class="logo"><span class="logo-pipe">|</span> Pipechat</div>
+      <p class="tagline">Real-time chat for developers</p>
+      <input id="username-input" type="text" placeholder="Your name" />
+      <input id="room-input" type="text" placeholder="Room (e.g. #general)" />
+      <button id="join-btn">Connect</button>
+    </div>
+  </div>
+
+  <div id="chat-screen" class="hidden">
+    <div id="sidebar">
+      <div class="sidebar-logo"><span class="logo-pipe">|</span> Pipechat</div>
+      <div class="sidebar-section">
+        <p class="sidebar-label">ROOM</p>
+        <p id="room-name"></p>
+      </div>
+      <div class="sidebar-section">
+        <p class="sidebar-label">ONLINE</p>
+        <p id="online-count">0 online</p>
+      </div>
+    </div>
+
+    <div id="chat-area">
+      <div id="chat-header">
+        <span id="header-room"></span>
+        <span id="header-status">Connected</span>
+      </div>
+
+      <div id="messages"></div>
+      <div id="typing-indicator"></div>
+
+      <!-- Reply preview bar -->
+      <div id="reply-bar" class="hidden">
+        <span id="reply-preview"></span>
+        <button id="cancel-reply">✕</button>
+      </div>
+
+      <div id="input-area">
+        <button id="emoji-btn">😊</button>
+        <div id="emoji-picker" class="hidden"></div>
+        <input id="message-input" type="text" placeholder="Send a message..." />
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
